@@ -22,11 +22,8 @@ targets:
       - path: App
       - path: Views
       - path: Models
-      - path: Persistence
       - path: Services
       - path: Intents
-    resources:
-      - path: Resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.umdiadecavez.app

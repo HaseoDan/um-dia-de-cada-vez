@@ -8,8 +8,7 @@ Aplicativo nativo para iOS 26 ou superior, escrito em Swift 6 e SwiftUI. Os dado
 - `Views/`: início, cadastro, detalhes, histórico e ajustes.
 - `Models/`: preferências e registros de medicamentos.
 - `Services/`: cálculo e gestão de doses, tratamentos, frases e alarmes AlarmKit.
-- `Intents/`: App Intents usados para abrir ações da dose a partir do alerta.
-- `Persistence/`, `Intents/`, `Resources/`: disponíveis para as etapas seguintes.
+- `Intents/`: App Intents usados pelos alertas para abrir as ações da dose.
 - `Tests/`: testes de unidade do cálculo e das regras de confirmação.
 - `project.yml`: especificação do projeto XcodeGen.
 - `codemagic.yaml`: compilação inicial para o simulador iOS.
