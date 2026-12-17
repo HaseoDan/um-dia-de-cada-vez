@@ -1,0 +1,48 @@
+name: UmDiaDeCadaVez
+options:
+  bundleIdPrefix: com.umdiadecavez
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    IPHONEOS_DEPLOYMENT_TARGET: "26.0"
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  UmDiaDeCadaVez:
+    type: application
+    platform: iOS
+    scheme:
+      testTargets:
+        - UmDiaDeCadaVezTests
+    sources:
+      - path: App
+      - path: Views
+      - path: Models
+      - path: Persistence
+      - path: Services
+      - path: Intents
+    resources:
+      - path: Resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.umdiadecavez.app
+        PRODUCT_NAME: "Um dia de cada vez"
+        INFOPLIST_KEY_CFBundleDisplayName: "Um dia de cada vez ❤️"
+        INFOPLIST_KEY_NSAlarmKitUsageDescription: "Permite agendar os alarmes dos medicamentos cadastrados por você."
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_EMIT_LOC_STRINGS: YES
+  UmDiaDeCadaVezTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: UmDiaDeCadaVez
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.umdiadecavez.app.tests
+        GENERATE_INFOPLIST_FILE: YES

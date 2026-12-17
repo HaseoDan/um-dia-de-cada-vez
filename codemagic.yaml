@@ -1,0 +1,33 @@
+workflows:
+  ios-simulator-build:
+    name: iOS simulator build
+    instance_type: mac_mini_m2
+    max_build_duration: 90
+    environment:
+      xcode: 26.0
+    scripts:
+      - name: Install XcodeGen
+        script: brew install xcodegen
+      - name: Generate Xcode project
+        script: xcodegen generate --spec project.yml
+      - name: Build for iOS Simulator
+        script: >-
+          xcodebuild
+          -project UmDiaDeCadaVez.xcodeproj
+          -scheme UmDiaDeCadaVez
+          -sdk iphonesimulator
+          -configuration Debug
+          -derivedDataPath build/DerivedData
+          CODE_SIGNING_ALLOWED=NO
+          build
+      - name: Run unit tests
+        script: >-
+          xcodebuild
+          -project UmDiaDeCadaVez.xcodeproj
+          -scheme UmDiaDeCadaVez
+          -destination 'platform=iOS Simulator,name=iPhone 17,OS=26.0'
+          -derivedDataPath build/DerivedData
+          CODE_SIGNING_ALLOWED=NO
+          test
+    artifacts:
+      - build/DerivedData/Build/Products/Debug-iphonesimulator/*.app
