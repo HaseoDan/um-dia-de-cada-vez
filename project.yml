@@ -27,7 +27,6 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.umdiadecavez.app
-        PRODUCT_NAME: "Um dia de cada vez"
         INFOPLIST_KEY_CFBundleDisplayName: "Um dia de cada vez ❤️"
         INFOPLIST_KEY_NSAlarmKitUsageDescription: "Permite agendar os alarmes dos medicamentos cadastrados por você."
         GENERATE_INFOPLIST_FILE: YES
