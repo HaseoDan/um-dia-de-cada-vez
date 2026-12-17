@@ -70,7 +70,7 @@ struct MedicationFormView: View {
                     Button("Salvar") { Task { await saveMedication() } }
                 }
             }
-            .task(perform: loadMedication)
+            .task { loadMedication() }
         }
         .tint(AppStyle.rose)
     }

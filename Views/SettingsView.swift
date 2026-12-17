@@ -55,7 +55,7 @@ struct SettingsView: View {
             .scrollContentBackground(.hidden)
             .background(AppStyle.cream)
             .navigationTitle("Ajustes")
-            .task(perform: loadName)
+            .task { loadName() }
             .alert("Nome salvo", isPresented: $showingSavedMessage) {
                 Button("OK", role: .cancel) { }
             }
