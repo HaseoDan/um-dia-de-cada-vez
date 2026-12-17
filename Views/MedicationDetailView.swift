@@ -106,7 +106,7 @@ struct MedicationDetailView: View {
     private func confirm(_ dose: Dose, at date: Date) {
         do {
             try TreatmentService.confirmDose(dose, at: date, in: modelContext)
-            Task { await DoseAlarmService.cancelAlarms(for: dose) }
+            DoseAlarmService.cancelAlarms(for: dose)
         } catch {
             errorMessage = "Não foi possível confirmar esta dose. Confira o estado do tratamento e tente novamente."
         }
@@ -115,10 +115,8 @@ struct MedicationDetailView: View {
     private func archiveMedication() {
         do {
             try TreatmentService.archiveMedication(medication, in: modelContext)
-            Task {
-                for dose in medication.doses {
-                    await DoseAlarmService.cancelAlarms(for: dose)
-                }
+            for dose in medication.doses {
+                DoseAlarmService.cancelAlarms(for: dose)
             }
         } catch {
             errorMessage = "Não foi possível arquivar agora. Tente novamente."

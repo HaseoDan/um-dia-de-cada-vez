@@ -101,7 +101,7 @@ struct MedicationFormView: View {
         do {
             if let medication {
                 for dose in medication.doses {
-                    await DoseAlarmService.cancelAlarms(for: dose)
+                    DoseAlarmService.cancelAlarms(for: dose)
                 }
                 try TreatmentService.updateMedication(
                     medication,

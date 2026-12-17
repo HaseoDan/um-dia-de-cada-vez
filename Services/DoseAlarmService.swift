@@ -28,6 +28,11 @@ enum DoseAlarmService {
 
         let alert = AlarmPresentation.Alert(
             title: LocalizedStringResource(stringLiteral: alertTitle),
+            stopButton: AlarmButton(
+                text: "Silenciar",
+                textColor: .white,
+                systemImageName: "stop.circle"
+            ),
             secondaryButton: AlarmButton(
                 text: "Abrir ações",
                 textColor: .white,
@@ -35,12 +40,12 @@ enum DoseAlarmService {
             ),
             secondaryButtonBehavior: .custom
         )
-        let attributes = AlarmAttributes(
+        let attributes = AlarmAttributes<DoseAlarmMetadata>(
             presentation: AlarmPresentation(alert: alert),
             metadata: DoseAlarmMetadata(doseID: dose.id.uuidString, isFollowUp: followUp),
             tintColor: Color(red: 0.78, green: 0.35, blue: 0.47)
         )
-        let configuration = AlarmManager.AlarmConfiguration.alarm(
+        let configuration: AlarmManager.AlarmConfiguration<DoseAlarmMetadata> = .alarm(
             schedule: .fixed(date ?? dose.scheduledAt),
             attributes: attributes,
             secondaryIntent: OpenDoseActionsIntent(doseID: dose.id.uuidString),
@@ -49,14 +54,14 @@ enum DoseAlarmService {
         _ = try await AlarmManager.shared.schedule(id: id, configuration: configuration)
     }
 
-    static func cancel(_ id: UUID?) async {
+    static func cancel(_ id: UUID?) {
         guard let id else { return }
-        try? await AlarmManager.shared.cancel(id: id)
+        try? AlarmManager.shared.cancel(id: id)
     }
 
-    static func cancelAlarms(for dose: Dose) async {
-        await cancel(dose.id)
-        await cancel(dose.snoozeAlarmID)
+    static func cancelAlarms(for dose: Dose) {
+        cancel(dose.id)
+        cancel(dose.snoozeAlarmID)
     }
 
     static func snooze(_ dose: Dose, in context: ModelContext, now: Date = .now) async throws {
@@ -70,7 +75,7 @@ enum DoseAlarmService {
             dose.snoozeUsed = true
             try context.save()
         } catch {
-            await cancel(id)
+            cancel(id)
             dose.snoozeAlarmID = nil
             dose.snoozeAt = nil
             dose.snoozeUsed = false
@@ -84,7 +89,13 @@ enum DoseAlarmService {
             UserDefaults.standard.set("Ative a autorização de alarmes nos Ajustes para receber lembretes.", forKey: syncWarningKey)
             return
         }
-        let current = manager.alarms
+        let current: [Alarm]
+        do {
+            current = try manager.alarms
+        } catch {
+            UserDefaults.standard.set("Não foi possível consultar os alarmes agendados. Tente novamente.", forKey: syncWarningKey)
+            return
+        }
         let desired = medications
             .filter { !$0.isArchived }
             .flatMap(\.doses)
@@ -93,7 +104,7 @@ enum DoseAlarmService {
             dose.snoozeUsed ? [dose.snoozeAlarmID].compactMap { $0 } : [dose.id]
         })
         for alarm in current where !desiredIDs.contains(alarm.id) {
-            try? await manager.cancel(id: alarm.id)
+            try? manager.cancel(id: alarm.id)
         }
         for dose in desired {
             if dose.snoozeUsed {

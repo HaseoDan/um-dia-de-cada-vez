@@ -67,7 +67,7 @@ struct DoseActionSheet: View {
         guard let dose else { return }
         do {
             try TreatmentService.confirmDose(dose, in: modelContext)
-            Task { await DoseAlarmService.cancelAlarms(for: dose) }
+            DoseAlarmService.cancelAlarms(for: dose)
             dismiss()
         } catch {
             errorMessage = "Não foi possível confirmar esta dose. Confira o tratamento e tente novamente."
